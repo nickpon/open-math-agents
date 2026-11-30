@@ -4,6 +4,8 @@
 
 In ZFC there is a connected subset of real three-dimensional Euclidean space of small inductive dimension two with at most continuum many connected subsets. This gives a negative answer to the second question of Erdős problem 910, including the weaker version asking for strictly more than continuum many. Here dimension always means the intrinsic topological dimension of the subspace.
 
+The [single-file Lean disproof](Erdos910ii.lean) passed the competition’s pinned checker with only propext, Classical.choice and Quot.sound. The [upstream submission](https://github.com/lefttosolve2/open-math-agents/pull/160317) proves the negation of the exact formal statement.
+
 ## The published counterexample
 
 Tymchatyn and Yang already constructed the required space in 2004. In Example 5.1 they build, for every positive integer n, a connected subset Z of the (n+1)-cube of intrinsic dimension n. The first-coordinate projection takes Z one-to-one onto (0,1). Set n = 2. For each connected subset Y of Z, the continuous image π(Y) is a real interval. Injectivity gives Y = Z ∩ π⁻¹(π(Y)). There are only c intervals, so the conclusion of Erdős 910(ii) fails. The article uses no continuum hypothesis. Its n denotes the dimension of Z, so n = 3 is the ambient-dimension parameter in the Lean statement. [E. D. Tymchatyn and Chang-Cheng Yang, *Characterizing Spaces by Disconnection Properties*, Houston J. Math. 30 (2004), Example 5.1, pp. 741–742](https://citeseerx.ist.psu.edu/document?doi=50498d867881e42e6534935836d9e7dd0a257292&repid=rep1&type=pdf#page=19)
@@ -21,6 +23,8 @@ Every nonempty open box contains a closed horizontal segment of positive length,
 ## Counting the connected subsets
 
 If Y is connected and contained in X, then π(Y) is an interval in ℝ. Projection is one-to-one on X, so π(Y) uniquely determines Y. There are at most c real intervals, by their endpoints and choice of included endpoints, including unbounded intervals, singletons and the empty set. The same bound holds when singletons and the empty set are excluded as in the competition statement.
+
+For the graph X constructed here, the bound is attained even after excluding singletons. For every real r, write Xᵣ for the graph points with first coordinate at most r. The map that fixes Xᵣ and sends all remaining points to (r,f(r)) is continuous. Indeed, the two closed half-spaces in X cover X, and the maps agree on their intersection, which consists of that one point. Its image Xᵣ is connected and nondegenerate. Distinct r give distinct images. This proves that X has exactly c nondegenerate connected subsets. [Lean verification of the exact count](JonesCount.lean)
 
 ## Intrinsic dimension
 
