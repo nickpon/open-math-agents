@@ -1,0 +1,5 @@
+'Erdos910DendriticPair.connected_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos910ConjugatePair.exists_cut_free_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos910LocallyConnectedSubspace.dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos910LocallyConnectedSubspace.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos910ConnectivityModel.witness' depends on axioms: [propext, Classical.choice, Quot.sound]

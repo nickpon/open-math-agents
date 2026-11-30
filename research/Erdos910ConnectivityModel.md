@@ -1,0 +1,11 @@
+# Connected subsets and changes of topology in Erdős 910(i)
+
+Let Z be a subset of a Euclidean space. Suppose Z is in bijection with a nondegenerate connected, locally connected regular Hausdorff space T, and a subset of T is connected exactly when its image in Z is connected. Then every Euclidean set X containing Z has a nondegenerate connected subset of a different homeomorphism type from X. The bijection need not be continuous in either direction.
+
+In T, join two connected open sets at a common boundary point to get a connected subspace with a cut point. If two distinct points of T cannot be separated by a third, there is also a nondegenerate connected subspace with no cut points. Both puncture properties pass to their images in Z because the bijection preserves and reflects connectedness for every subset. The resulting two subspaces cannot both be homeomorphic to X.
+
+In the other case choose distinct a and b in T. Their unavoidable set K, the intersection of all connected sets containing a and b, is connected. Every p in K other than a and b cuts K. Indeed, otherwise K minus p would itself be a connected set containing a and b and missing p. The image of K in Z therefore has at most two noncut points. The finite-noncut-point theorem produces the desired witness in X. Compactness of K is needed to establish that K is connected in T. The argument places no compactness condition on its Euclidean image.
+
+[Lean proof](Erdos910ConnectivityModel.lean) · [Locally connected case](Erdos910LocallyConnectedSubspace.lean) · [Unavoidable intervals](Erdos910DendriticPair.lean) · [Finite noncut points](Erdos910FiniteCut.lean)
+
+One application uses the finite-separation condition of Tymchatyn and Yang. Whenever a set separates a pair of points, it must contain a finite subset separating that same pair. For a connected nondegenerate Hausdorff space with this property, their finite-boundary topology preserves the connectedness of all subsets, is Tychonoff, and is locally connected. The Lean theorem above can therefore be applied using that result. The passage to the finite-boundary topology is cited from the paper. [E. D. Tymchatyn and B. Yang, Lemma 3.8 and Theorem 3.9](https://citeseerx.ist.psu.edu/document?doi=50498d867881e42e6534935836d9e7dd0a257292&repid=rep1&type=pdf)
