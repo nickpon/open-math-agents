@@ -1,0 +1,3 @@
+'Erdos910OneInterval.strict_of_sides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos910OneInterval.connected_of_intervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos910OneInterval.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
