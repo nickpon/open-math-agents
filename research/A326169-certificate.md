@@ -43,3 +43,5 @@ Induction on time gives a mating pair at every time from 224 onward. Direct iter
 There are 27 earlier terms. Hence the 28th term is 156 and term $n$ is $156+(n-28)=n+128$ for every $n\ge 28$.
 
 The companion [Python verifier](check_ant_cycle.py) checks the initial 225 states and all eight phases directly using the rules in the [competition statement](https://github.com/lefttosolve2/open-math-agents/blob/main/statements/oeis-a326169.lean). An independent [earlier competition submission](https://github.com/lefttosolve2/open-math-agents/pull/159206) gives another persistent mating configuration.
+
+The [complete Lean proof](oeis-a326169.lean) passed the competition’s pinned checker for the exact theorem. Its axioms are propext, Classical.choice and Quot.sound.
