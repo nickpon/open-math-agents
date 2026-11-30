@@ -1,0 +1,7 @@
+# A 796-letter word for MathOverflow 33426
+
+The word in [word.txt](word.txt) starts with AAAA and ends with BBBB. For each of its 793 consecutive windows of length four, discard order and repetitions. The resulting letter sets comprise all 12 possible singleton sets, 66 pairs, 220 triples and 495 sets of four letters, exactly once each.
+
+The construction first chose directed edges between overlapping triples of letters, taking one edge for each allowed support. A cyclic permutation of five letters reduced this search. A balanced choice gave a path on seven letters and a disjoint tour with the remaining supports. Joining the two at an ordered pair left two duplicate supports. Reversing short or long sections and updating the affected boundary windows produced the displayed word.
+
+The [Lean certificate](mo-33426.lean) stores the letters in four-bit fields and the position for each support in ten-bit fields. Two small lookup tables rank the supports compactly. Splitting the twelve-bit support mask into two six-bit halves gives a row offset from the upper half and a column rank from the lower half. Lean checks that decoding the position of each window recovers its starting index. It counts the family of possible supports and proves from injectivity and equality of the finite cardinalities that the word realizes every one of them. [Original problem](https://mathoverflow.net/questions/33426/string-of-integers-puzzle)
