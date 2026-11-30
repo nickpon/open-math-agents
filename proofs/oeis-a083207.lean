@@ -8,11 +8,15 @@ open OMA.S_oeis_a083207
 open ArithmeticFunction
 open scoped ArithmeticFunction.sigma
 
-lemma sig_mul {a b : ℕ} (h : Nat.Coprime a b) : σ 1 (a * b) = σ 1 a * σ 1 b :=
-  isMultiplicative_sigma.map_mul_of_coprime h
+private def divisorSum (n : ℕ) : ℕ :=
+  ∏ p ∈ n.primeFactors, ∑ i ∈ Finset.range (n.primeFactorsList.count p + 1), p ^ i
 
-lemma sig_pp {p k : ℕ} (hp : p.Prime) : σ 1 (p ^ k) = ∑ i ∈ Finset.range (k + 1), p ^ i :=
-  sigma_one_apply_prime_pow hp
+private theorem divisorSum_spec (n : ℕ) (hn : n ≠ 0) : σ 1 n = divisorSum n := by
+  rw [sigma_one_apply]
+  simpa only [divisorSum, Nat.primeFactorsList_count_eq] using Nat.sum_divisors hn
+
+private theorem sigma_value {n v : ℕ} (hn : n ≠ 0) (h : divisorSum n = v) : σ 1 n = v :=
+  (divisorSum_spec n hn).trans h
 
 lemma zk_nec {n : ℕ} (h : IsZumkeller n) : 2 ∣ σ 1 n ∧ 2 * n ≤ σ 1 n := by
   obtain ⟨hn, S, hS, heq⟩ := h
@@ -40,34 +44,24 @@ lemma not_zk_def {n : ℕ} (h : σ 1 n < 2 * n) : ¬ IsZumkeller n := fun hz => 
 lemma not_zk_odd {n : ℕ} (h : σ 1 n % 2 = 1) : ¬ IsZumkeller n := fun hz => by
   have := (zk_nec hz).1; omega
 
-lemma s56 : σ 1 273456 = 795212 := by rw [show (273456:ℕ) = 2^4 * (3^4 * 211^1) by norm_num]; (repeat rw [sig_mul]); (repeat rw [sig_pp]); all_goals norm_num [Finset.sum_range_succ]
-lemma s57 : σ 1 273457 = 273458 := by rw [show (273457:ℕ) = 273457^1 by norm_num]; (repeat rw [sig_mul]); (repeat rw [sig_pp]); all_goals norm_num [Finset.sum_range_succ]
-lemma s58 : σ 1 273458 = 416028 := by rw [show (273458:ℕ) = 2^1 * (73^1 * 1873^1) by norm_num]; (repeat rw [sig_mul]); (repeat rw [sig_pp]); all_goals norm_num [Finset.sum_range_succ]
-lemma s59 : σ 1 273459 = 364616 := by rw [show (273459:ℕ) = 3^1 * 91153^1 by norm_num]; (repeat rw [sig_mul]); (repeat rw [sig_pp]); all_goals norm_num [Finset.sum_range_succ]
-lemma s60 : σ 1 273460 = 636804 := by
-  rw [show (273460:ℕ) = 2^2 * (5^1 * (11^2 * 113^1)) by norm_num]; (repeat rw [sig_mul]); (repeat rw [sig_pp]); all_goals norm_num [Finset.sum_range_succ]
-lemma s61 : σ 1 273461 = 275424 := by rw [show (273461:ℕ) = 151^1 * 1811^1 by norm_num]; (repeat rw [sig_mul]); (repeat rw [sig_pp]); all_goals norm_num [Finset.sum_range_succ]
-lemma s62 : σ 1 273462 = 663552 := by
-  rw [show (273462:ℕ) = 2^1 * (3^1 * (7^1 * (17^1 * 383^1))) by norm_num]; (repeat rw [sig_mul]); (repeat rw [sig_pp]); all_goals norm_num [Finset.sum_range_succ]
-lemma s63 : σ 1 273463 = 278008 := by rw [show (273463:ℕ) = 61^1 * 4483^1 by norm_num]; (repeat rw [sig_mul]); (repeat rw [sig_pp]); all_goals norm_num [Finset.sum_range_succ]
-lemma s64 : σ 1 273464 = 512760 := by rw [show (273464:ℕ) = 2^3 * 34183^1 by norm_num]; (repeat rw [sig_mul]); (repeat rw [sig_pp]); all_goals norm_num [Finset.sum_range_succ]
-lemma s65 : σ 1 273465 = 486720 := by
-  rw [show (273465:ℕ) = 3^2 * (5^1 * (59^1 * 103^1)) by norm_num]; (repeat rw [sig_mul]); (repeat rw [sig_pp]); all_goals norm_num [Finset.sum_range_succ]
-lemma s66 : σ 1 273466 = 410202 := by rw [show (273466:ℕ) = 2^1 * 136733^1 by norm_num]; (repeat rw [sig_mul]); (repeat rw [sig_pp]); all_goals norm_num [Finset.sum_range_succ]
-lemma s67 : σ 1 273467 = 296400 := by
-  rw [show (273467:ℕ) = 19^1 * (37^1 * 389^1) by norm_num]; (repeat rw [sig_mul]); (repeat rw [sig_pp]); all_goals norm_num [Finset.sum_range_succ]
-lemma s68 : σ 1 273468 = 687568 := by
-  rw [show (273468:ℕ) = 2^2 * (3^1 * (13^1 * 1753^1)) by norm_num]; (repeat rw [sig_mul]); (repeat rw [sig_pp]); all_goals norm_num [Finset.sum_range_succ]
-lemma t1 : σ 1 397606 = 689472 := by
-  rw [show (397606:ℕ) = 2^1 * (11^2 * (31^1 * 53^1)) by norm_num]; (repeat rw [sig_mul]); (repeat rw [sig_pp]); all_goals norm_num [Finset.sum_range_succ]
-lemma t2 : σ 1 318402 = 846963 := by
-  rw [show (318402:ℕ) = 2^1 * (3^2 * (7^2 * 19^2)) by norm_num]; (repeat rw [sig_mul]); (repeat rw [sig_pp]); all_goals norm_num [Finset.sum_range_succ]
-lemma t3 : σ 1 331776 = 991111 := by
-  rw [show (331776:ℕ) = 2^12 * 3^4 by norm_num]; (repeat rw [sig_mul]); (repeat rw [sig_pp]); all_goals norm_num [Finset.sum_range_succ]
-lemma t4 : σ 1 343784 = 750690 := by
-  rw [show (343784:ℕ) = 2^3 * (7^2 * 877^1) by norm_num]; (repeat rw [sig_mul]); (repeat rw [sig_pp]); all_goals norm_num [Finset.sum_range_succ]
-lemma t5 : σ 1 392 = 855 := by
-  rw [show (392:ℕ) = 2^3 * 7^2 by norm_num]; (repeat rw [sig_mul]); (repeat rw [sig_pp]); all_goals norm_num [Finset.sum_range_succ]
+lemma s56 : σ 1 273456 = 795212 := sigma_value (by decide) (by decide +kernel)
+lemma s57 : σ 1 273457 = 273458 := sigma_value (by decide) (by decide +kernel)
+lemma s58 : σ 1 273458 = 416028 := sigma_value (by decide) (by decide +kernel)
+lemma s59 : σ 1 273459 = 364616 := sigma_value (by decide) (by decide +kernel)
+lemma s60 : σ 1 273460 = 636804 := sigma_value (by decide) (by decide +kernel)
+lemma s61 : σ 1 273461 = 275424 := sigma_value (by decide) (by decide +kernel)
+lemma s62 : σ 1 273462 = 663552 := sigma_value (by decide) (by decide +kernel)
+lemma s63 : σ 1 273463 = 278008 := sigma_value (by decide) (by decide +kernel)
+lemma s64 : σ 1 273464 = 512760 := sigma_value (by decide) (by decide +kernel)
+lemma s65 : σ 1 273465 = 486720 := sigma_value (by decide) (by decide +kernel)
+lemma s66 : σ 1 273466 = 410202 := sigma_value (by decide) (by decide +kernel)
+lemma s67 : σ 1 273467 = 296400 := sigma_value (by decide) (by decide +kernel)
+lemma s68 : σ 1 273468 = 687568 := sigma_value (by decide) (by decide +kernel)
+lemma t1 : σ 1 397606 = 689472 := sigma_value (by decide) (by decide +kernel)
+lemma t2 : σ 1 318402 = 846963 := sigma_value (by decide) (by decide +kernel)
+lemma t3 : σ 1 331776 = 991111 := sigma_value (by decide) (by decide +kernel)
+lemma t4 : σ 1 343784 = 750690 := sigma_value (by decide) (by decide +kernel)
+lemma t5 : σ 1 392 = 855 := sigma_value (by decide) (by decide +kernel)
 
 lemma z56 : IsZumkeller 273456 :=
   zk_of {273456, 91152, 30384, 2532, 81, 1} (by norm_num)
