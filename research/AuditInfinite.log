@@ -1,0 +1,2 @@
+'Erdos910InfiniteSeparator.maximal_finite_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos910InfiniteSeparator.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]

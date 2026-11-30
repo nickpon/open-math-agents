@@ -1,0 +1,3 @@
+'Erdos910LocalBridge.local_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos910LocalBridge.countable_detectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos910LocalBridge.witness' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,14 @@
+n=2 orbitstates=3 peak(0)=1 done
+n=3 orbitstates=4 peak(2)=2 done
+n=4 orbitstates=7 peak(2)=2 done
+n=5 orbitstates=10 peak(3)=4 done
+n=6 orbitstates=17 peak(3)=4 done
+n=7 orbitstates=25 peak(4)=8 done
+n=8 orbitstates=34 peak(5)=10 shortfall k=3 d=3 shortfall k=4 d=2 done
+n=9 orbitstates=55 peak(5)=15 done
+n=10 orbitstates=103 peak(6)=21 shortfall k=3 d=1 shortfall k=4 d=2 shortfall k=5 d=3 done
+n=11 orbitstates=154 peak(7)=40 shortfall k=5 d=1 shortfall k=6 d=1 done
+n=12 orbitstates=190 peak(7)=45 shortfall k=5 d=5 shortfall k=6 d=5 done
+n=13 orbitstates=253 peak(8)=87 shortfall k=7 d=2 done
+n=14 orbitstates=370 peak(8)=126 shortfall k=5 d=23 shortfall k=6 d=50 shortfall k=7 d=14 done
+n=15 orbitstates=850 peak(9)=190 shortfall k=7 d=41 shortfall k=8 d=15 done

@@ -1,0 +1,4 @@
+'Erdos910DisjointSeparators.avoids_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos910DisjointSeparators.necessary_avoiding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos910CutSelfEmbedding.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos910CutSelfEmbedding.witness' depends on axioms: [propext, Classical.choice, Quot.sound]

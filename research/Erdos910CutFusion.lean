@@ -105,7 +105,7 @@ private theorem repeat_basis (K : Type) [TopologicalSpace K] [SecondCountableTop
 
 /-- Fusion preserves connectedness while building a dense-in-itself set of cuts.
 Its compact relative closure in the parameter space is retained in the final subspace. -/
-theorem fuse [SecondCountableTopology K] [CompactSpace K] [Nonempty K]
+theorem fuse_preserving [SecondCountableTopology K] [CompactSpace K] [Nonempty K]
     [T2Space T] [ConnectedSpace T] (i : K → T) (hi : IsEmbedding i)
     (outside : Dense (range i)ᶜ) (oracle : LocalOracle i)
     (rich : ∀ U : Set K, IsOpen U → U.Nonempty →
@@ -113,7 +113,7 @@ theorem fuse [SecondCountableTopology K] [CompactSpace K] [Nonempty K]
     (gate : ∀ U L : Set K, IsOpen U → IsCompact L → L ⊆ U → interior L = ∅ →
       ∀ z ∈ L, ∃ F : Set K, IsClosed F ∧ F ⊆ U ∧ L ⊆ F ∧
         L \ {z} ⊆ interior F ∧ z ∉ interior F) :
-    ∃ A : Set T, IsConnected A ∧ Dense A ∧ ∃ Z : Set K,
+    ∃ A : Set T, IsConnected A ∧ Dense A ∧ (range i)ᶜ ⊆ A ∧ ∃ Z : Set K,
       Z.Nonempty ∧ Z.Countable ∧ Preperfect Z ∧ i '' closure Z ⊆ A ∧
       i '' Z ⊆ Erdos910CutPoints.cutPoints A := by
   classical
@@ -186,7 +186,7 @@ theorem fuse [SecondCountableTopology K] [CompactSpace K] [Nonempty K]
     obtain ⟨_,ws,j,rfl⟩ := mem_closure_iff.mp xc (interior (run n).spent)
       isOpen_interior ((run n).inside yr)
     exact out n j ws
-  refine ⟨A,ac,dense,range z,range_nonempty _,countable_range _,pp,retain,?_⟩
+  refine ⟨A,ac,dense,compl_subset_compl.mpr support,range z,range_nonempty _,countable_range _,pp,retain,?_⟩
   rintro _ ⟨_,⟨j,rfl⟩,rfl⟩
   have za : i (z j) ∈ A := retain (mem_image_of_mem i (subset_closure (mem_range_self j)))
   refine ⟨za,?_⟩
@@ -196,5 +196,19 @@ theorem fuse [SecondCountableTopology K] [CompactSpace K] [Nonempty K]
   have h := dense.open_subset_closure_inter (isClosed_singleton (x := i (z j))).isOpen_compl
   intro x hx
   simpa [Set.sdiff_eq,inter_comm] using h (show x ∈ {i (z j)}ᶜ from hx.2)
+
+theorem fuse [SecondCountableTopology K] [CompactSpace K] [Nonempty K]
+    [T2Space T] [ConnectedSpace T] (i : K → T) (hi : IsEmbedding i)
+    (outside : Dense (range i)ᶜ) (oracle : LocalOracle i)
+    (rich : ∀ U : Set K, IsOpen U → U.Nonempty →
+      ∃ L ⊆ U, IsCompact L ∧ ¬ L.Countable ∧ interior L = ∅)
+    (gate : ∀ U L : Set K, IsOpen U → IsCompact L → L ⊆ U → interior L = ∅ →
+      ∀ z ∈ L, ∃ F : Set K, IsClosed F ∧ F ⊆ U ∧ L ⊆ F ∧
+        L \ {z} ⊆ interior F ∧ z ∉ interior F) :
+    ∃ A : Set T, IsConnected A ∧ Dense A ∧ ∃ Z : Set K,
+      Z.Nonempty ∧ Z.Countable ∧ Preperfect Z ∧ i '' closure Z ⊆ A ∧
+      i '' Z ⊆ Erdos910CutPoints.cutPoints A := by
+  obtain ⟨A,ac,ad,_,rest⟩ := fuse_preserving i hi outside oracle rich gate
+  exact ⟨A,ac,ad,rest⟩
 
 end Erdos910CutFusion
