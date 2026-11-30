@@ -1,0 +1,13 @@
+# Local connectedness on an open part of a Polish space suffices for Erdős 910(i)
+
+Let X be a nondegenerate connected Euclidean subspace. If X is Polish and some nonempty relatively open U in X is locally connected, then X satisfies Erdős 910(i). More generally, any Euclidean set containing a nondegenerate connected locally connected Polish subspace has the requested witness. The proof applies even when the locally connected region has no σ-compact neighborhood.
+
+The topological ingredient is that any two points x and y of a connected locally connected completely metrizable space lie in one compact connected set. The stronger classical Mazurkiewicz–Moore–Menger theorem gives an arc when the points are distinct. The [Lean proof](Erdos910LocalPolish.lean) establishes the compact connected set directly.
+
+Choose a compatible complete metric. Inside any open connected neighborhood V containing x and y and for any positive radius r, one can find a smaller open connected W containing x and y whose closure lies in finitely many balls of radius r. Indeed, each point of V has an open connected neighborhood inside V whose closure lies in one such ball. The union of all neighborhoods obtainable from the neighborhood of x by a finite chain of overlaps is both open and relatively closed in V, so contains y.
+
+Iterate this procedure using radii tending to zero. The closures of the successive neighborhoods form a decreasing sequence Fₙ of closed connected sets containing x and y. Their intersection K is totally bounded, closed and complete, so compact. Every open neighborhood of K eventually contains Fₙ. Otherwise choose a point in each Fₙ outside that neighborhood. These points form a totally bounded set because every sufficiently late tail lies in a single Fₙ with a finite cover at the prescribed radius. A convergent subsequence then has limit in K outside the neighborhood. If K were disconnected, disjoint open neighborhoods of its two compact sides would cover K. Some connected Fₙ would then have to meet both sides while lying in their disjoint union. This proves K is connected.
+
+For the local conclusion, take any component C of U. Local connectedness makes C open in U, hence also in X. It is Polish and locally connected. Since X is connected, Hausdorff and nondegenerate, a nonempty open component cannot be a singleton. Applying the two-point result inside C gives a nondegenerate compact connected subset of X, to which the [compact-subset witness](Erdos910SigmaCompact.lean) applies.
+
+In particular, a Polish counterexample to 910(i) would have no nondegenerate locally connected Polish connected subspace. Every nonempty relatively open portion of such a counterexample would fail to be locally connected.
