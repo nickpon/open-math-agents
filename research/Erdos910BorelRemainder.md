@@ -1,0 +1,7 @@
+# A Borel obstruction for Erdős 910(i)
+
+Let X be a Borel subset of finite-dimensional real Euclidean space. Suppose A is a nondegenerate connected subset of X and uncountably many points of the closure of A belong to X but lie outside A. Then X contains a nondegenerate connected subset that is not homeomorphic to X. Consequently, if a Borel X were a counterexample to Erdős 910(i), every nondegenerate connected subset A of X would omit at most countably many points of its relative closure in X.
+
+If A already differs in homeomorphism type from X, it is the required subset. Otherwise take a homeomorphism from X onto A and follow it with the inclusion into Euclidean space. This is a measurable injection from a standard Borel space. The Lusin–Souslin theorem makes its image A Borel. The omitted part B of the relative closure is therefore Borel too. By the Borel isomorphism theorem, the uncountable B has cardinality continuum.
+
+For each subset D of B, the set A ∪ D is connected, since it lies between A and its closure. Distinct D give distinct subsets, yielding two to the continuum many. A continuous map from the separable space X to Euclidean space is determined by its values on a countable dense subset. Thus at most continuum many of these subsets can be images of homeomorphisms from X, and one has the required different homeomorphism type. [Lean proof](Erdos910BorelRemainder.lean) · [Cardinality lemma](Erdos910Partial.lean)
